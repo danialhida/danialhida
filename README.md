@@ -24,7 +24,7 @@ I graduate in February 2027 and I'm open to **software engineer** and **applicat
 
 ### [AgentPolicyLab](https://github.com/danialhida/agentpolicylab)
 
-A Python framework that tests whether AI agents respect their permissions. You write the rules as policy, and anything that fails or isn't granted ends in a deny. Policy checks, tool-call blocking and an audit log work today. Security test scenarios come next.
+A Python framework that tests whether AI agents respect their permissions. You write the rules as policy, and anything that fails or isn't granted ends in a deny. Policy checks, tool-call blocking, an audit log and security test scenarios work today. A command-line tool comes next.
 
 `Python` `Open Policy Agent` `Rego`
 
