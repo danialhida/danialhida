@@ -51,6 +51,11 @@ A scam-prevention prototype for older adults, built with friends at a hackathon 
 
 `Swift` `Supabase`
 
+## Open source
+
+- **[django-axes](https://github.com/django-commons/django-axes/pull/1565)** (login protection for Django): I found that lockout tiers ignored their cool-off times, so some lockouts never ended. I [reported it](https://github.com/django-commons/django-axes/issues/1564) and opened a fix with 25 tests. In review.
+- **[Bandit](https://github.com/PyCQA/bandit/issues/1504)** (security linter for Python): I reported that two security checks skip `async` functions.
+
 ## Experience
 
 **Full Stack Developer Intern, UTeM** (Malacca, Jul to Aug 2026)
