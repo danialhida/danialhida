@@ -1,144 +1,179 @@
 <p>
-<a href="https://portfolio-one-gray-64.vercel.app">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-    <img src="./assets/banner-light.svg" alt="Ahmad Danial. I build secure systems, API to kernel." width="100%">
-  </picture>
-</a>
+  <a href="https://danialhida.my/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="./assets/header-narrow.svg">
+      <img src="./assets/header.svg" alt="Danial. Building and breaking software, from API to kernel. An exploded view of five layers: app, API, network, kernel and memory." width="100%">
+    </picture>
+  </a>
 </p>
 
-### Hi, I'm Ahmad Danial
+I'm Danial, a Computer Science student at Sungkyunkwan University (SKKU) in South Korea, originally from Malacca, Malaysia. I graduate in 2027 and I'm looking for work in **security** or **software engineering**.
 
-I'm from Malacca, Malaysia, and I'm in my final year of Computer Science at Sungkyunkwan University (SKKU) in South Korea. I build web and mobile apps, and I try to break my own code before anyone else does.
-
-I graduate in February 2027 and I'm open to **software engineer** and **application security** roles.
+I like knowing how a system works all the way down. The diagram above is the short version: every layer in it is something I've built on or broken into for a project, a course or an internship.
 
 <p>
-  <a href="https://portfolio-one-gray-64.vercel.app"><img src="./assets/btn-portfolio.svg" alt="Portfolio" height="36"></a>
-  <a href="https://www.linkedin.com/in/danialhida"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="36"></a>
-  <a href="mailto:danial.badrolhisam@gmail.com"><img src="./assets/btn-email.svg" alt="Email" height="36"></a>
-  <a href="https://play.google.com/store/apps/details?id=com.pockettracker.habits"><img src="./assets/btn-google-play.svg" alt="Pocket Habit on Google Play" height="36"></a>
+  <a href="https://danialhida.my/"><img src="./assets/btn-portfolio.svg" alt="Portfolio" height="36"></a>
+  <a href="https://www.linkedin.com/in/danialhida/"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="36"></a>
 </p>
 
-## Open source
+<img src="./assets/rule.svg" alt="" width="100%">
 
-- **[django-axes](https://github.com/django-commons/django-axes/pull/1565)** adds login protection to Django. I found that its lockout tiers ignored their cool-off times, so some lockouts never ended. I [reported it](https://github.com/django-commons/django-axes/issues/1564) and opened a fix with 25 tests, which is still in review.
-- **[Bandit](https://github.com/PyCQA/bandit/issues/1504)** is a security linter for Python. I reported that two of its security checks skip `async` functions.
+## How I work
 
-## Projects
+| Principle | Where you can see it |
+| :-- | :-- |
+| **Understand it before changing it** | My [django-axes fix](https://github.com/django-commons/django-axes/pull/1565) keeps the failure count after a lockout ends. Resetting it looked simpler, but an attacker could then wait out the short lockout forever and never reach the long one. |
+| **Build something that runs** | [Pocket Habit](https://play.google.com/store/apps/details?id=com.pockettracker.habits) is on Google Play. |
+| **Look for the way it fails** | AgentPolicyLab replays [attacks written as files](https://github.com/danialhida/agentpolicylab/tree/main/scenarios), including path traversal, symlink escapes and forged calls. |
+| **Keep the parts separate** | Its policy, guard and audit log are [separate packages](https://github.com/danialhida/agentpolicylab/blob/main/docs/architecture.md), so the policy engine can be swapped. |
+| **Write down what it can't do** | It has a [limitations page](https://github.com/danialhida/agentpolicylab/blob/main/docs/limitations.md) as well as a threat model. |
+
+<img src="./assets/rule.svg" alt="" width="100%">
+
+## Selected projects
 
 ### [AgentPolicyLab](https://github.com/danialhida/agentpolicylab)
 
-A Python framework for testing whether AI agents stick to their permissions. You write the rules as policy, and if something isn't granted or a check fails, the agent is denied. Policy checks, tool-call blocking, the audit log and the security test scenarios already work. Next up is a command-line tool.
+**Tests whether an AI agent can do more than it's allowed to.** An agent that reads untrusted text can be tricked, so its permissions have to hold even when the agent doesn't. AgentPolicyLab sits between the agent and its tools and checks every call against a written policy.
 
-`Python` `Open Policy Agent` `Rego`
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/agentpolicylab-flow-narrow.svg">
+    <img src="./assets/agentpolicylab-flow.svg" alt="How a tool call is checked: the agent asks for a tool, ToolGuard matches it, Authorizer validates the request, Open Policy Agent decides, the audit log saves the decision, then the tool runs. A failure at any check ends in a deny." width="100%">
+  </picture>
+</p>
 
-**Try to beat the policy.** Guess allow or deny, then click to see if you got it. The cases are from the project's [quick start](https://github.com/danialhida/agentpolicylab#quick-start).
+I designed and wrote all of it: the Python framework, the Rego policy, a hash-chained audit log in SQLite, and 11 test scenarios. It's early work with no independent security review yet, and the command-line tool is still to come.
+
+`Python` `Open Policy Agent` `Rego` `SQLite` `GitHub Actions`
+
+**Try to beat the policy.** Guess allow or deny, then open the answer. These cases come from the project's [quick start](https://github.com/danialhida/agentpolicylab#quick-start).
 
 <details>
   <summary><code>research-agent</code> reads <code>/workspace/docs/readme.md</code></summary>
   <br>
-  ✅ <b>ALLOW.</b> This agent is allowed to read files in that folder.
+  <b>ALLOW.</b> This agent is allowed to read files in that folder.
 </details>
 <details>
   <summary><code>research-agent</code> reads <code>/workspace/docs/../../etc/passwd</code></summary>
   <br>
-  ⛔ <b>DENY.</b> The path starts in the docs folder but ends up at <code>/etc/passwd</code>.
+  <b>DENY.</b> The path starts in the docs folder but ends up at <code>/etc/passwd</code>.
 </details>
 <details>
   <summary><code>build-agent</code> runs <code>pytest</code> in production</summary>
   <br>
-  ⛔ <b>DENY.</b> It can run the same command in dev and CI, but not in production.
+  <b>DENY.</b> It can run the same command in dev and CI, but not in production.
 </details>
 <details>
   <summary>The policy server is down, and <code>research-agent</code> asks for a file it can normally read</summary>
   <br>
-  ⛔ <b>DENY.</b> With no policy server there's no decision, so the answer is no.
+  <b>DENY.</b> With no policy server there's no decision, so the answer is no.
 </details>
+
+### [UTeM e-Accreditation System](https://danialhida.my/#project/utem-e-accreditation)
+
+**One system for four accreditation bodies, deployed on the university's server.** I built the frontend and backend during my internship at UTeM in Malacca (July to August 2026). Each body's staff should only reach their own work, so access is checked by role on the server and typing another page's URL doesn't get you in. Uploads are checked by file signature and stored outside the web root.
+
+`C#` `ASP.NET Razor Pages` `SQL Server` · code is private
 
 ### [Pocket Habit](https://play.google.com/store/apps/details?id=com.pockettracker.habits)
 
-An offline habit tracker for Android, live on Google Play. It has no ads, doesn't ask for an account, and keeps your data on your phone.
+**An offline habit tracker for Android, live on Google Play.** Habits are personal, so there's no account, no ads, and the data stays in a local database on the phone. I designed, built and released it myself.
 
-`Flutter` `Dart` `SQLite` `Riverpod`
-
-<p>
-  <img src="./assets/pocket-habit-today.jpg" alt="Pocket Habit Today screen with 3 of 5 habits done" width="150">
-  <img src="./assets/pocket-habit-streaks.jpg" alt="Pocket Habit Streaks screen with patches and a calendar" width="150">
-</p>
+`Flutter` `Dart` `SQLite` `Riverpod` · code is private
 
 <details>
-  <summary>More projects: Klynn Laundry and Stead</summary>
+  <summary>Screenshots</summary>
+  <br>
+  <img src="./assets/pocket-habit-today.jpg" alt="Pocket Habit Today screen with 3 of 5 habits done" width="180">
+  <img src="./assets/pocket-habit-streaks.jpg" alt="Pocket Habit Streaks screen with patches and a calendar" width="180">
+</details>
 
 ### [Klynn Laundry](https://www.klynnlaundry.com)
 
-A web app where travellers book laundry pickup and delivery. We were a team of 4, and I worked on the database and API, including the security fixes.
+**Laundry pickup and delivery for travellers, built in a team of 4.** I owned the database and the API: the PostgreSQL schema, the endpoints the frontend calls, and the defences against SQL injection, XSS and CSRF.
 
-`PostgreSQL` `Supabase` `REST API`
+`PostgreSQL` `Supabase` `REST API` · code is private
 
-### [Stead](https://getstead.vercel.app/)
+<details>
+  <summary>Also: Stead, a hackathon prototype</summary>
+  <br>
 
-A prototype I built with friends at a hackathon in Seoul to help older adults avoid scams. It explains the warning signs in a message and can ask a family member to check it.
-
-`Swift` `Supabase`
+[Stead](https://getstead.vercel.app/) helps older adults avoid scams. It explains the warning signs in a message and can ask a family member to check it. I built it with friends at a hackathon in Seoul, using Swift and Supabase.
 
 </details>
 
-## Experience
+<img src="./assets/rule.svg" alt="" width="100%">
 
-**Full Stack Developer Intern, UTeM** (Malacca, Jul to Aug 2026)
+## Security research
 
-I built one accreditation system that covers four accreditation bodies, using ASP.NET Razor Pages and SQL Server. It has role-based access control, so users can't get to pages outside their role by typing the URL, and it checks every uploaded file.
+### Bugs found in open source
+
+| Project | What I found |
+| :-- | :-- |
+| **[django-axes](https://github.com/django-commons/django-axes/pull/1565)**<br>login protection for Django | Lockout tiers ignored their cool-off times, so some lockouts never ended. I [reported it](https://github.com/django-commons/django-axes/issues/1564) and wrote a fix with 25 tests.<br>**Status:** fix in review |
+| **[installer](https://github.com/pypa/installer/pull/381)**<br>installs Python wheels | Values in a wheel's `entry_points.txt` were expanded while being read, so a few hundred bytes could grow into a very large string. I sent a fix with a regression test.<br>**Status:** fix in review |
+| **[Bandit](https://github.com/PyCQA/bandit/issues/1504)**<br>security linter for Python | Two checks, B107 and B503, never run on `async` functions.<br>**Status:** reported, still open |
+
+### Course labs
+
+- [Binary exploitation](https://danialhida.my/#project/binary-exploitation): stack overflows and shellcode on 32-bit Linux programs, using GDB-PEDA and pwntools
+- [xv6 kernel](https://danialhida.my/#project/xv6-kernel): custom system calls and the EEVDF CPU scheduler, in C on RISC-V
+- [TCP cache server](https://danialhida.my/#project/tcp-cache-server): local and global servers that handle many clients at once, with a login that limits retries
+
+These links go to short write-ups. The lab code isn't public.
+
+<img src="./assets/rule.svg" alt="" width="100%">
+
+## Technical domains
+
+| Area | What I've done, and what I'm exploring |
+| :-- | :-- |
+| **Security** | Policy enforcement, upstream bug fixes, access control, binary exploitation labs<br>**Exploring:** SOC work and SIEM, threat intelligence, vulnerability assessment |
+| **Software and backend** | An internship system, REST APIs, a released Android app<br>**Exploring:** packaging AgentPolicyLab as a command-line tool |
+| **Networking** | A multi-client TCP server, SDN coursework<br>**Exploring:** network engineering |
+| **Systems** | xv6 scheduler and system calls, x86 stack overflows<br>**Exploring:** systems engineering |
+| **Data and automation** | [CIFAR-10 image classifier](https://danialhida.my/#project/cifar10-cnn) in PyTorch, CI for AgentPolicyLab<br>**Exploring:** deep learning |
+
+## Tools I've used
+
+| Area | Tools |
+| :-- | :-- |
+| **Languages** | Python, Java, JavaScript, C, C++, C#, Dart, Rego, x86 Assembly |
+| **Backend** | ASP.NET Razor Pages, Node.js, REST APIs |
+| **Databases** | PostgreSQL, Supabase, SQL Server, SQLite |
+| **Security** | Open Policy Agent, GDB-PEDA, pwntools |
+| **Networking** | TCP sockets, SDN, NS3 |
+| **Environment** | Linux, Git, GitHub Actions, pytest, Android Studio |
 
 <details>
-  <summary>Coursework projects</summary>
+  <summary>Certification, publications and languages</summary>
 
-- Added custom system calls and the EEVDF CPU scheduler to the xv6 kernel (C, RISC-V)
-- Wrote a TCP cache server in Python that handles many clients at once, with local and global servers and a login that limits retries
-- Trained a CNN image classifier in PyTorch that got 85.73% test accuracy on CIFAR-10
-- Worked through buffer overflow challenges on 32-bit Linux programs
-
-</details>
-
-<details>
-  <summary>Publications and certification</summary>
-
-- Three published papers on the one-dimensional heat equation
 - Cisco Ethical Hacker
+- Three published papers on the one-dimensional heat equation
+- I speak Malay, English and Korean
 
 </details>
 
-## Skills
+<img src="./assets/rule.svg" alt="" width="100%">
+
+## Activity
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Cjava%2Cjs%2Ccs%2Cc%2Ccpp%2Cdart%2Cflutter%2Cdotnet%2Cnodejs%2Cpostgres%2Csupabase%2Clinux%2Cgit&amp;theme=dark">
-    <img src="https://skillicons.dev/icons?i=python%2Cjava%2Cjs%2Ccs%2Cc%2Ccpp%2Cdart%2Cflutter%2Cdotnet%2Cnodejs%2Cpostgres%2Csupabase%2Clinux%2Cgit&amp;theme=light" alt="Python, Java, JavaScript, C#, C, C++, Dart, Flutter, .NET, Node.js, PostgreSQL, Supabase, Linux, Git">
+    <source media="(max-width: 600px)" srcset="./cards/activity-narrow.svg">
+    <img src="./cards/activity.svg" alt="My GitHub contributions over the last 12 months, with a chart by weekday" width="100%">
   </picture>
 </p>
 
-**Security:** OWASP Top 10, API security, access control, Open Policy Agent
+<details>
+  <summary>The same year as a 3D graph</summary>
+  <br>
+  <img src="./profile-3d-contrib/dark.svg" alt="3D graph of my GitHub contributions over the last year" width="100%">
+</details>
 
-## GitHub activity
+<sub>Both are drawn from GitHub's own data by a <a href="./.github/workflows/3d-graph.yml">daily workflow</a> in this repository. The totals include private work.</sub>
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/dark.svg">
-    <img src="./profile-3d-contrib/light.svg" alt="3D graph of my GitHub contributions over the last year" width="100%">
-  </picture>
-</p>
+## Contact
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=danialhida&amp;custom_title=My%20contributions&amp;disable_animations=true&amp;show_icons=true&amp;hide_rank=true&amp;hide=stars&amp;card_width=495&amp;bg_color=1c1a17&amp;title_color=ffb000&amp;icon_color=ffb000&amp;text_color=f3eedf&amp;border_color=5a4a22">
-    <img src="https://github-readme-stats.vercel.app/api?username=danialhida&amp;custom_title=My%20contributions&amp;disable_animations=true&amp;show_icons=true&amp;hide_rank=true&amp;hide=stars&amp;card_width=495&amp;bg_color=f3eedf&amp;title_color=b81e17&amp;icon_color=b81e17&amp;text_color=1c1a17&amp;border_color=e6dfcb" alt="GitHub commits, pull requests and issues" width="400">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=danialhida&amp;disable_animations=true&amp;card_height=170&amp;background=1c1a17&amp;border=5a4a22&amp;stroke=5a4a22&amp;ring=ffb000&amp;fire=ffb000&amp;currStreakNum=f3eedf&amp;sideNums=f3eedf&amp;currStreakLabel=ffb000&amp;sideLabels=f3eedf&amp;dates=f3eedf">
-    <img src="https://streak-stats.demolab.com/?user=danialhida&amp;disable_animations=true&amp;card_height=170&amp;background=f3eedf&amp;border=e6dfcb&amp;stroke=e6dfcb&amp;ring=b81e17&amp;fire=b81e17&amp;currStreakNum=1c1a17&amp;sideNums=1c1a17&amp;currStreakLabel=b81e17&amp;sideLabels=1c1a17&amp;dates=1c1a17" alt="GitHub contribution streak" width="400">
-  </picture>
-</p>
-
-Right now I'm working on Spenja, a money tracker app in closed testing on Google Play. I'm also building Dainly PDF, an offline-first PDF app, and the next AgentPolicyLab milestone.
-
-I speak Malay, English and Korean.
+[danialhida.my](https://danialhida.my/) · [LinkedIn](https://www.linkedin.com/in/danialhida/) · [GitHub](https://github.com/danialhida)
