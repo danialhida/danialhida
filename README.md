@@ -160,11 +160,12 @@ These links go to short write-ups. The lab code isn't public.
 | **Environment** | Linux, Git, GitHub Actions, pytest, Android Studio |
 
 <details>
-  <summary>Certification, publications and languages</summary>
+  <summary>Certifications, publications and languages</summary>
 
+- Google Cybersecurity Professional Certificate
 - Cisco Ethical Hacker
 - Three published papers on the one-dimensional heat equation
-- I speak Malay, English and Korean
+- I speak Malay, English and conversational Korean
 
 </details>
 
