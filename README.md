@@ -23,7 +23,7 @@ I like knowing how a system works all the way down. The diagram above is the sho
 | Principle | Where you can see it |
 | :-- | :-- |
 | **Understand it before changing it** | My [django-axes fix](https://github.com/django-commons/django-axes/pull/1565) keeps the failure count after a lockout ends. Resetting it looked simpler, but an attacker could then wait out the short lockout forever and never reach the long one. |
-| **Build something that runs** | [Pocket Habit](https://play.google.com/store/apps/details?id=com.pockettracker.habits) is on Google Play. |
+| **Build something that runs** | [Pocket Habit](https://play.google.com/store/apps/details?id=com.pockettracker.habits) and [Spenja](https://play.google.com/store/apps/details?id=com.spenja.app) are on Google Play. |
 | **Look for the way it fails** | AgentPolicyLab replays [attacks written as files](https://github.com/danialhida/agentpolicylab/tree/main/scenarios), including path traversal, symlink escapes and forged calls. |
 | **Keep the parts separate** | Its policy, guard and audit log are [separate packages](https://github.com/danialhida/agentpolicylab/blob/main/docs/architecture.md), so the policy engine can be swapped. |
 | **Write down what it can't do** | It has a [limitations page](https://github.com/danialhida/agentpolicylab/blob/main/docs/limitations.md) as well as a threat model. |
@@ -89,6 +89,19 @@ I designed and wrote all of it: the Python framework, the Rego policy, a hash-ch
   <img src="./assets/pocket-habit-streaks.jpg" alt="Pocket Habit Streaks screen with patches and a calendar" width="180">
 </details>
 
+### [Spenja](https://play.google.com/store/apps/details?id=com.spenja.app)
+
+**An Android expense tracker, live on Google Play.** It splits a monthly budget into a daily amount, so you can see what's left to spend today. Receipts are read on the phone and the picture is never uploaded. If you link your bank's app, it can turn payment notifications into entries for you to check. I designed, built and released it myself.
+
+`Flutter` `Dart` `Kotlin` `SQLite` `Riverpod` · code is private
+
+<details>
+  <summary>Screenshots</summary>
+  <br>
+  <img src="./assets/spenja-home.jpg" alt="Spenja Home screen with the money left drawn as a pocket holding two cards and coins" width="180">
+  <img src="./assets/spenja-plan.jpg" alt="Spenja Plan screen with what is free to spend in December and the bills coming up" width="180">
+</details>
+
 ### [Klynn Laundry](https://www.klynnlaundry.com)
 
 **Laundry pickup and delivery for travellers, built in a team of 4.** I owned the database and the API: the PostgreSQL schema, the endpoints the frontend calls, and the defences against SQL injection, XSS and CSRF.
@@ -130,7 +143,7 @@ These links go to short write-ups. The lab code isn't public.
 | Area | What I've done, and what I'm exploring |
 | :-- | :-- |
 | **Security** | Policy enforcement, upstream bug fixes, access control, binary exploitation labs<br>**Exploring:** SOC work and SIEM, threat intelligence, vulnerability assessment |
-| **Software and backend** | An internship system, REST APIs, a released Android app<br>**Exploring:** packaging AgentPolicyLab as a command-line tool |
+| **Software and backend** | An internship system, REST APIs, two released Android apps<br>**Exploring:** packaging AgentPolicyLab as a command-line tool |
 | **Networking** | A multi-client TCP server, SDN coursework<br>**Exploring:** network engineering |
 | **Systems** | xv6 scheduler and system calls, x86 stack overflows<br>**Exploring:** systems engineering |
 | **Data and automation** | [CIFAR-10 image classifier](https://danialhida.my/#project/cifar10-cnn) in PyTorch, CI for AgentPolicyLab<br>**Exploring:** deep learning |
@@ -139,7 +152,7 @@ These links go to short write-ups. The lab code isn't public.
 
 | Area | Tools |
 | :-- | :-- |
-| **Languages** | Python, Java, JavaScript, C, C++, C#, Dart, Rego, x86 Assembly |
+| **Languages** | Python, Java, JavaScript, C, C++, C#, Dart, Kotlin, Rego, x86 Assembly |
 | **Backend** | ASP.NET Razor Pages, Node.js, REST APIs |
 | **Databases** | PostgreSQL, Supabase, SQL Server, SQLite |
 | **Security** | Open Policy Agent, GDB-PEDA, pwntools |
