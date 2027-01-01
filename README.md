@@ -132,10 +132,9 @@ I designed and wrote all of it: the Python framework, the Rego policy, a hash-ch
 
 - [Binary exploitation](https://danialhida.my/#project/binary-exploitation): stack overflows and shellcode on 32-bit Linux programs, using GDB-PEDA and pwntools
 - [xv6 kernel](https://danialhida.my/#project/xv6-kernel): custom system calls and the EEVDF CPU scheduler, in C on RISC-V
-- [Computer Networks](https://github.com/danialhida/computer-networks): five client and server programs in plain Python sockets, including HTTP, DNS and a [multi-client cache server](https://www.danialhida.my/projects/tcp-cache-server/). I later went back to fix their security holes, such as a calculator that ran any code a client sent
-- [Android Lab](https://github.com/danialhida/android-lab): a moon phase viewer and a table booking app in Kotlin, later corrected, tested and redesigned
+- [TCP cache server](https://danialhida.my/#project/tcp-cache-server): local and global servers that handle many clients at once, and end a session after three wrong client IDs
 
-The code for Computer Networks and Android Lab is public. The first two links go to short write-ups, and their code isn't public.
+These links go to short write-ups.
 
 <img src="./assets/rule.svg" alt="" width="100%">
 
